@@ -22,6 +22,7 @@ def grade(task, source, timeout=240):
             "-e", "PYTHONWARNINGS=ignore", "-e", "PYTHONDONTWRITEBYTECODE=1",
             "-v", f"{HERE / 'grade.py'}:/bench/grade.py:ro",
             "-v", f"{HERE / 'tasks.py'}:/bench/tasks.py:ro",
+            "-v", f"{HERE / 'check.py'}:/bench/check.py:ro",
             "-v", f"{tmp}/candidate.py:/bench/candidate.py:ro",
             IMAGE, "python", "/bench/grade.py", task, "/bench/candidate.py", nonce,
         ]

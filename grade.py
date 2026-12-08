@@ -5,23 +5,17 @@ import json
 import sys
 import traceback
 
-import numpy as np
-import nki
-
-from tasks import TASKS, make_case
+from check import checkers, run
 
 
 def grade(name, path):
     spec = importlib.util.spec_from_file_location("candidate", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    for i, shapes in enumerate(TASKS[name][1]):
-        inputs, expected, out = make_case(name, i)
-        result = np.asarray(nki.simulate(module.kernel)(*inputs, out))
-        if result.shape != expected.shape or not np.allclose(result, expected, rtol=2e-3, atol=2e-3):
-            worst = float(np.nanmax(np.abs(result - expected))) if result.shape == expected.shape else None
-            return {"passed": False, "error": f"wrong output for input shapes {shapes}: "
-                    f"result shape {result.shape}, expected {expected.shape}, max abs error {worst}"}
+    for case in checkers(name)["strict"]:
+        if not run(module.kernel, name, **case):
+            return {"passed": False, "error": f"wrong output for input shapes {case['shapes']} "
+                    f"with {case['profile']} inputs (every output element must be written)"}
     return {"passed": True, "error": ""}
 
 

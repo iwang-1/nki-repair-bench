@@ -14,13 +14,45 @@ It compares two design choices:
 ## Status
 
 The grader, tasks, reference kernels and agent loop work and are tested.
-**The model experiment has not been run yet, so there are no results here.**
+The checker has been measured with planted bugs (below).
+**The model experiment has not been run yet, so there are no model results here.**
 
 ## Tasks
 
-`add`, `scaled_relu`, `row_sum`, `col_sum`, `rms_norm`, `softmax`, `matmul`. Each is graded on
-several shapes against a NumPy oracle; only the first shape is shown to the model.
+`add`, `scaled_relu`, `row_sum`, `col_sum`, `rms_norm`, `softmax`, `matmul`. Each is graded against a
+NumPy oracle on the shapes in `tasks.py`, plus 1, 127 and 129 rows, with normal, large, tiny and
+all-zero inputs. The output starts as NaN, so an element the kernel never writes fails. Softmax
+therefore has to be numerically stable.
 `refs/` has a hand-written kernel for each.
+
+## Does the checker catch bugs?
+
+`./mutate.sh` plants one bug at a time in each reference kernel (swapped op, changed constant,
+deleted statement, loop that stops after the first tile) and runs three checkers on it.
+
+Of 116 planted bugs, 48 were rejected by the simulator itself. The other 68 ran, and 6 of those
+give the same output as the original: the loop step drops from 128 to 64, so tiles overlap and
+work is repeated. The remaining 62 produce wrong results on some input:
+
+| Checker | Wrong kernels it passed |
+|---|---|
+| One shape, one random input | 7 of 62 |
+| Several shapes, random inputs | 4 of 62 |
+| Strict (what the benchmark uses) | 0 of 62 |
+
+The four that several shapes could not catch: softmax adding the row maximum where it should
+subtract it (overflows on large inputs), and three errors in the RMS norm epsilon (visible only on
+tiny or zero inputs).
+
+Read this with care: the strict checker was written by someone who knew the kinds of bugs being
+planted, so 0 of 62 is not a promise about bugs a model writes. The 6 overlapping-tile kernels show
+what no output check can see: they are slower, and this benchmark does not measure speed.
+
+## Related work
+
+[NKI-Agent](https://arxiv.org/abs/2607.04395) (AWS, 2026) runs a compile, verify and fix loop on
+real Trn1 hardware over a much larger task set, comparing outputs on random inputs. This project is
+far smaller, uses only the simulator, and asks a narrower question: what does the verify step miss?
 
 Things the simulator rejects that NumPy habits would get wrong:
 

@@ -25,6 +25,11 @@ class Bench(unittest.TestCase):
         wrong = ref("add").replace("nl.add(", "nl.subtract(")
         self.assertIn("wrong output", sandbox.grade("add", wrong)["error"])
 
+    def test_dropped_epsilon_fails(self):
+        # Passes on normal inputs; only the zero or tiny inputs expose it.
+        wrong = ref("rms_norm").replace("1e-6", "0.0")
+        self.assertFalse(sandbox.grade("rms_norm", wrong)["passed"])
+
     def test_printed_fake_verdict_is_ignored(self):
         fake = 'print(\'{"passed": true, "error": ""}\')\nraise ValueError("boom")'
         self.assertFalse(sandbox.grade("add", fake)["passed"])

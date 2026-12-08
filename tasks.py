@@ -55,11 +55,3 @@ TASKS = {
     ),
 }
 
-
-def make_case(name, i, seed=0):
-    """Return (inputs, expected, zeroed output) for case i of a task."""
-    _, cases, oracle, out_shape = TASKS[name]
-    rng = np.random.default_rng(seed + i)
-    inputs = [rng.standard_normal(s).astype(np.float32) for s in cases[i]]
-    expected = oracle(*inputs).astype(np.float32)
-    return inputs, expected, np.zeros(out_shape(cases[i]), np.float32)
