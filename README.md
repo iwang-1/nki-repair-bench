@@ -1,5 +1,8 @@
 # nki-repair-bench
 
+[![CI](https://github.com/iwang-1/nki-repair-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/iwang-1/nki-repair-bench/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Can an AI agent write [NKI](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/index.html)
 kernels for AWS Trainium, and what helps it? This benchmark runs the loop without Trainium hardware:
 a model writes a kernel, NKI's CPU simulator (`nki.simulate`) runs it, and the error or wrong output
