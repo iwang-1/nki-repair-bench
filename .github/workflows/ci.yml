@@ -6,4 +6,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build --load --platform linux/amd64 -t nki-repair-bench .
+      - run: pip install numpy
       - run: python3 -m unittest

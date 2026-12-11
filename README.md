@@ -66,7 +66,7 @@ Things the simulator rejects that NumPy habits would get wrong:
 
 ## Run it
 
-Needs Docker and a signed-in `claude` CLI (`./login.sh` once).
+Needs Docker, Python 3 with `numpy` (`pip install numpy`), and a signed-in `claude` CLI (`./login.sh` once, only for the experiment).
 
 ```sh
 docker build --load --platform linux/amd64 -t nki-repair-bench .
