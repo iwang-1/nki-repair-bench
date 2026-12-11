@@ -1,0 +1,49 @@
+| task | docs: first try | docs: mean rounds | no docs: first try | no docs: mean rounds | no docs: runs failed |
+|---|---|---|---|---|---|
+| add | 5/6 | 1.17 | 0/6 | 2.00 | 0 |
+| scaled_relu | 6/6 | 1.00 | 0/6 | 2.33 | 0 |
+| row_sum | 5/6 | 1.17 | 0/6 | 2.00 | 0 |
+| col_sum | 6/6 | 1.00 | 3/6 | 1.50 | 0 |
+| rms_norm | 6/6 | 1.00 | 0/6 | 2.33 | 0 |
+| softmax | 6/6 | 1.00 | 1/6 | 2.17 | 0 |
+| matmul | 6/6 | 1.00 | 1/6 | 2.00 | 0 |
+| matmul_tn | 6/6 | 1.00 | 0/6 | 2.17 | 0 |
+| linear_relu | 6/6 | 1.00 | 0/6 | 2.33 | 0 |
+| swiglu | 6/6 | 1.00 | 0/6 | 2.67 | 0 |
+| layernorm | 6/6 | 1.00 | 2/6 | 2.17 | 0 |
+| softmax_wide | 6/6 | 1.00 | 2/6 | 1.83 | 0 |
+| causal_softmax | 6/6 | 1.00 | 0/6 | 3.50 | 0 |
+| row_argmax | 6/6 | 1.00 | 0/6 | 3.00 | 1 |
+| cumsum | 6/6 | 1.00 | 2/6 | 1.67 | 0 |
+| col_max | 6/6 | 1.00 | 2/6 | 2.00 | 0 |
+| col_l2_norm | 6/6 | 1.00 | 5/6 | 1.17 | 0 |
+
+| group | setting | runs | first try | passed | calls |
+|---|---|---|---|---|---|
+| original 7 tasks | docs, history | 21 | 20 | 21 | 22 |
+| original 7 tasks | docs, fresh | 21 | 20 | 21 | 22 |
+| original 7 tasks | no docs, history | 21 | 2 | 21 | 43 |
+| original 7 tasks | no docs, fresh | 21 | 3 | 21 | 43 |
+| new 10 tasks | docs, history | 30 | 30 | 30 | 30 |
+| new 10 tasks | docs, fresh | 30 | 30 | 30 | 30 |
+| new 10 tasks | no docs, history | 30 | 7 | 30 | 65 |
+| new 10 tasks | no docs, fresh | 30 | 6 | 29 | 70 |
+
+Runs that never passed: [('memory=fresh docs=none', 'row_argmax', 1)]
+
+Failed attempts, no docs (120):
+   59  AttributeError: module 'nki.language' has no attribute 'arange'. Did you mean: 'range'?
+   19  TypeError: unsupported operand type(s) for +=: 'NkiTensor' and 'NkiTensor'
+    7  AssertionError: tensor_scalar: opN=divide is not supported: no engine runs divide, mod or fmod as an arithmeti
+    6  TypeError: unsupported operand type(s) for *: 'NkiTensor' and 'float'
+    5  TypeError: unsupported operand type(s) for -: 'NkiTensor' and 'NkiTensor'
+    4  TypeError: nc_transpose() missing N required positional argument: 'data'
+    2  TypeError: nc_matmul() missing N required positional argument: 'moving'
+    2  AssertionError: tensor_tensor: op=divide is only supported on integer tiles, got dataN floatN, dataN floatN, d
+    2  AssertionError: nc_matmul stationary must be in ['sbuf'], got psum
+    1  SyntaxError: invalid syntax
+    1  TypeError: tensor_scalar() missing N required positional argument: 'operandN'
+    1  AssertionError: Both dataN and dataN cannot be in PSUM simultaneously
+
+Failed attempts, docs (2):
+    2  SyntaxError: invalid syntax
