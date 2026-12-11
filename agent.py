@@ -76,16 +76,24 @@ def main():
     p.add_argument("--rounds", type=int, default=4)
     p.add_argument("--trials", type=int, default=3)
     p.add_argument("--tasks", nargs="*", default=list(TASKS))
+    p.add_argument("--max-calls", type=int, help="hard cap on model calls for this variant; a run only starts "
+                   "if all its rounds still fit under the cap")
     p.add_argument("--out", type=Path, default=Path("results.jsonl"))
     args = p.parse_args()
     system = SYSTEM + (f"\n\nReference:\n{args.skill.read_text()}" if args.skill else "")
     variant = f"{args.model} memory={args.memory} docs={args.skill.parent.name if args.skill else 'none'}"
-    for task in args.tasks:
-        for trial in range(args.trials):
+    calls = 0
+    # Trials are the outer loop, so a cap that cuts the study short removes whole trials, not whole tasks.
+    for trial in range(args.trials):
+        for task in args.tasks:
+            if args.max_calls is not None and calls + args.rounds > args.max_calls:
+                print(variant, "stopping: call cap reached", calls, flush=True)
+                return
             r = solve(task, lambda s, u: claude(args.model, s, u), system, args.memory, args.rounds)
+            calls += r["rounds"]
             with args.out.open("a") as f:
                 f.write(json.dumps({"variant": variant, "task": task, "trial": trial, **r}) + "\n")
-            print(variant, task, trial, "PASS" if r["passed"] else "FAIL", f"rounds={r['rounds']}", flush=True)
+            print(variant, task, trial, "PASS" if r["passed"] else "FAIL", f"rounds={r['rounds']}", f"calls={calls}", flush=True)
 
 
 if __name__ == "__main__":

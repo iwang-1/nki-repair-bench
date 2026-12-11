@@ -7,6 +7,81 @@
 {"task": "add", "bug": "line 8: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "add", "bug": "line 8: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "add", "bug": "line 9: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 7: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 7: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 9: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 9: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 9: range(0, n, 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 9: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 9: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "causal_softmax", "bug": "line 16: nl.exp -> nl.copy", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 10: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 14: 1 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 16: nl.subtract -> nl.add", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 15: 3e+38 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 15: 3e+38 -> 3e+40", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "causal_softmax", "bug": "line 16: nl.max -> nl.sum", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 17: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 16: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "causal_softmax", "bug": "line 17: nl.reciprocal -> nl.copy", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 14: 1 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 17: nl.sum -> nl.max", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "causal_softmax", "bug": "line 17: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 16: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 16: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 10: range(0, n, 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 16: range(0, n, 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 10: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 15: nl.rsqrt -> nl.sqrt", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 16: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 16: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "col_l2_norm", "bug": "line 9: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 13: 1.0 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 13: 1.0 -> 100.0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 14: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 15: nl.add -> nl.subtract", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 15: 1e-06 -> 0", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 15: 1e-06 -> 9.999999999999999e-05", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 11: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 11: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 13: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 14: nl.matmul -> nl.multiply", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 17: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_l2_norm", "bug": "line 17: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 14: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_l2_norm", "bug": "line 18: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_max", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_max", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_max", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_max", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 10: range(0, n, 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_max", "bug": "line 10: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "col_max", "bug": "line 9: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_max", "bug": "line 9: 3e+38 -> 0", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 9: 3e+38 -> 3e+40", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "col_max", "bug": "line 11: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "col_max", "bug": "line 11: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 13: nl.max -> nl.sum", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "col_max", "bug": "line 13: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "col_sum", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "col_sum", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "col_sum", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
@@ -26,6 +101,67 @@
 {"task": "col_sum", "bug": "line 11: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "col_sum", "bug": "line 13: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "col_sum", "bug": "line 14: nl.matmul -> nl.multiply", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "cumsum", "bug": "line 7: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "cumsum", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "cumsum", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "cumsum", "bug": "line 9: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 9: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 9: range(0, a.shape[0], 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 9: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "cumsum", "bug": "line 9: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "cumsum", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "cumsum", "bug": "line 10: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 14: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 14: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 13: 1.0 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "cumsum", "bug": "line 13: 1.0 -> 100.0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 8: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "layernorm", "bug": "line 8: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "layernorm", "bug": "line 8: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "layernorm", "bug": "line 8: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "layernorm", "bug": "line 8: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 8: range(0, a.shape[0], 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 8: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "layernorm", "bug": "line 8: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "layernorm", "bug": "line 11: nl.subtract -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 9: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "layernorm", "bug": "line 9: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 12: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 12: 1 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 11: 1 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 13: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 13: nl.rsqrt -> nl.sqrt", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 13: nl.add -> nl.subtract", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 13: 1e-05 -> 0", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "layernorm", "bug": "line 13: 1e-05 -> 0.001", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 10: range(0, m, 128) -> range(0, 128, 128)", "one shape": "passed", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 13: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 13: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 13: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 8: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 10: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "linear_relu", "bug": "line 13: range(0, k, 128) -> range(0, 128, 128)", "one shape": "passed", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 11: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 11: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 13: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 13: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 16: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 14: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 14: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 16: nl.matmul -> nl.multiply", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "linear_relu", "bug": "line 17: nl.relu -> nl.copy", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "linear_relu", "bug": "line 17: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "matmul", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "matmul", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "matmul", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
@@ -50,6 +186,28 @@
 {"task": "matmul", "bug": "line 15: 128 -> 64", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "matmul", "bug": "line 14: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "matmul", "bug": "line 14: 128 -> 64", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 10: range(0, m, 128) -> range(0, 128, 128)", "one shape": "passed", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 13: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 13: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 9: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 10: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "matmul_tn", "bug": "line 13: range(0, k, 128) -> range(0, 128, 128)", "one shape": "passed", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 11: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 11: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 13: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 13: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 15: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 14: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "matmul_tn", "bug": "line 14: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "matmul_tn", "bug": "line 15: nl.matmul -> nl.multiply", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "rms_norm", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "rms_norm", "bug": "line 7: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "rms_norm", "bug": "line 7: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
@@ -72,6 +230,27 @@
 {"task": "rms_norm", "bug": "line 11: nl.add -> nl.subtract", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
 {"task": "rms_norm", "bug": "line 11: 1e-06 -> 0", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
 {"task": "rms_norm", "bug": "line 11: 1e-06 -> 9.999999999999999e-05", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 7: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 7: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 10: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 10: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 10: range(0, a.shape[0], 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 9: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 10: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "row_argmax", "bug": "line 11: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 11: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 15: nl.max -> nl.sum", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 16: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 15: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "row_argmax", "bug": "line 16: 1000000000.0 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "row_argmax", "bug": "line 16: 1000000000.0 -> 100000000000.0", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "row_argmax", "bug": "line 14: 1 -> 0", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "row_sum", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "row_sum", "bug": "line 7: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
 {"task": "row_sum", "bug": "line 7: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
@@ -114,3 +293,49 @@
 {"task": "softmax", "bug": "line 11: nl.reciprocal -> nl.copy", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "softmax", "bug": "line 11: nl.sum -> nl.max", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
 {"task": "softmax", "bug": "line 11: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "softmax_wide", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 8: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "softmax_wide", "bug": "line 8: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "softmax_wide", "bug": "line 8: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "softmax_wide", "bug": "line 8: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 8: range(0, a.shape[0], 128) -> range(0, 128, 128)", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 8: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "softmax_wide", "bug": "line 8: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "softmax_wide", "bug": "line 11: nl.exp -> nl.copy", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 9: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "softmax_wide", "bug": "line 9: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 11: nl.subtract -> nl.add", "one shape": "passed", "several shapes": "passed", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 11: nl.max -> nl.sum", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 12: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 11: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "softmax_wide", "bug": "line 12: nl.reciprocal -> nl.copy", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 12: nl.sum -> nl.max", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "softmax_wide", "bug": "line 12: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 6: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 6: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 9: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 9: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 9: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 9: range(0, m, 128) -> range(0, 128, 128)", "one shape": "passed", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 13: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 13: deleted a statement", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 13: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 13: deleted a statement", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 8: 1 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 9: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 9: 128 -> 64", "one shape": "passed", "several shapes": "passed", "strict": "passed"}
+{"task": "swiglu", "bug": "line 13: range(0, k, 128) -> range(0, 128, 128)", "one shape": "passed", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 10: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 10: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 13: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 13: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 16: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 17: nl.add -> nl.subtract", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 14: 128 -> 0", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 14: 128 -> 64", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}
+{"task": "swiglu", "bug": "line 16: nl.matmul -> nl.multiply", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 17: nl.matmul -> nl.multiply", "one shape": "crashed", "several shapes": "crashed", "strict": "crashed"}
+{"task": "swiglu", "bug": "line 18: nl.multiply -> nl.add", "one shape": "wrong output", "several shapes": "wrong output", "strict": "wrong output"}

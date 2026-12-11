@@ -1,5 +1,6 @@
 #!/bin/sh
-# Four variants, 7 tasks x 3 trials each: at most 336 model calls. Needs a logged-in `claude`.
+# Four settings run side by side. Each stops before exceeding CALLS model calls (default 80), so the total
+# is at most 4 x CALLS. Pass agent.py options such as --tasks to narrow it. Needs a logged-in `claude`.
 set -eu
 cd "$(dirname "$0")"
 docker build -q --load --platform linux/amd64 -t nki-repair-bench . >/dev/null
@@ -11,7 +12,8 @@ if [ -z "${CLAUDE_BIN:-}" ] && ! command -v claude >/dev/null; then
   export CLAUDE_BIN
 fi
 for memory in history fresh; do
-  python3 agent.py --memory "$memory" "$@"
-  python3 agent.py --memory "$memory" --skill "$skill" "$@"
+  python3 agent.py --memory "$memory" --max-calls "${CALLS:-80}" "$@" &
+  python3 agent.py --memory "$memory" --skill "$skill" --max-calls "${CALLS:-80}" "$@" &
 done
+wait
 python3 report.py
