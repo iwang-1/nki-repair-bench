@@ -18,7 +18,26 @@ It compares two design choices:
 
 The grader, tasks, reference kernels and agent loop work and are tested.
 The checker has been measured with planted bugs (below).
-**The model experiment has not been run yet, so there are no model results here.**
+The model experiment has been run once (results below).
+
+## Results
+
+`./experiment.sh` ran `claude-sonnet-5-5` on all 7 tasks, 3 trials each, in four settings (84 runs, 129 kernels written). "Docs" means the AWS-published NKI-writing skill file from
+[neuron-agentic-development](https://github.com/aws-neuron/neuron-agentic-development) was put in the prompt. "History" means every earlier attempt stays in context; "fresh" means only the latest one does. Raw results are in `results.jsonl`.
+
+| variant | runs | passed first try | passed after repair | mean rounds when passed |
+|---|---|---|---|---|
+| docs, fresh memory | 21 | 20 | 21 | 1.05 |
+| no docs, fresh memory | 21 | 3 | 21 | 2.05 |
+| docs, full history | 21 | 20 | 21 | 1.05 |
+| no docs, full history | 21 | 2 | 21 | 2.05 |
+
+- **The docs mattered a lot.** Without them the model passed first try in 5 of 42 runs. With them it passed first try in 40 of 42.
+- **Memory did not matter here.** Keeping the full history or starting fresh gave the same result.
+- **Every run eventually passed.** The simulator's error messages were enough for the model to repair its own kernels in about one extra round.
+- **I read the work before trusting it.** None of the 129 kernels mentions the grader, the task file or the oracle, so no run reached around the checker.
+
+What this does not show: it is one model, seven small kernels and three trials each, so it can spot large differences, not small ones. The kernels were checked for correctness in the simulator, not for speed on Trainium, and the checker could still miss subtle bugs (see the planted-bug results above).
 
 ## Tasks
 
