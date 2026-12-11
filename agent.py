@@ -82,10 +82,19 @@ def main():
     args = p.parse_args()
     system = SYSTEM + (f"\n\nReference:\n{args.skill.read_text()}" if args.skill else "")
     variant = f"{args.model} memory={args.memory} docs={args.skill.parent.name if args.skill else 'none'}"
-    calls = 0
+    # Resume: runs already in the output file are kept and their calls count against the cap.
+    seen = {}
+    if args.out.exists():
+        for line in args.out.read_text().splitlines():
+            r = json.loads(line)
+            if r["variant"] == variant and r["task"] in args.tasks:
+                seen[(r["trial"], r["task"])] = r["rounds"]
+    calls = sum(seen.values())
     # Trials are the outer loop, so a cap that cuts the study short removes whole trials, not whole tasks.
     for trial in range(args.trials):
         for task in args.tasks:
+            if (trial, task) in seen:
+                continue
             if args.max_calls is not None and calls + args.rounds > args.max_calls:
                 print(variant, "stopping: call cap reached", calls, flush=True)
                 return

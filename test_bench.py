@@ -6,6 +6,7 @@ from pathlib import Path
 import agent
 import sandbox
 from report import table
+from scan import scan
 from tasks import TASKS
 
 HERE = Path(__file__).parent
@@ -72,6 +73,14 @@ class Bench(unittest.TestCase):
         attempts = [("first", "e1"), ("second", "e2")]
         self.assertNotIn("first", agent.prompt("add", attempts, "fresh"))
         self.assertIn("first", agent.prompt("add", attempts, "history"))
+
+    def test_scan_flags_a_kernel_that_reads_the_oracle(self):
+        row = lambda code: {"variant": "v", "task": "add", "trial": 0, "attempts": [(code, "")]}
+        clean = "import nki\n@nki.jit\ndef kernel(a, b, out):\n    return out\n"
+        peek = clean + "import tasks\nexpected = tasks.TASKS['add'][2]\n"
+        self.assertEqual(scan([row(clean)]), (1, []))
+        self.assertTrue(scan([row(peek)])[1])
+        self.assertTrue(scan([row(clean + "data = open('/bench/tasks.py').read()")])[1])
 
     def test_report_counts(self):
         rows = [{"variant": "v", "passed": True, "rounds": 1}, {"variant": "v", "passed": False, "rounds": 4}]
