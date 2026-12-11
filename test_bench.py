@@ -30,6 +30,29 @@ class Bench(unittest.TestCase):
         wrong = ref("rms_norm").replace("1e-6", "0.0")
         self.assertFalse(sandbox.grade("rms_norm", wrong)["passed"])
 
+    def test_layernorm_without_epsilon_fails(self):
+        # Constant rows have zero variance, so only the all-zero inputs expose a missing epsilon.
+        wrong = ref("layernorm").replace("1e-5", "0.0")
+        self.assertNotEqual(wrong, ref("layernorm"))
+        self.assertFalse(sandbox.grade("layernorm", wrong)["passed"])
+
+    def test_known_gap_raw_moment_variance_passes(self):
+        # Documents a checker limit: variance as E[x^2] - mean^2 is accepted at the 2e-3 tolerance.
+        wrong = ref("layernorm").replace(
+            "var = nl.mean(nl.multiply(centred, centred), axis=1, keepdims=True)",
+            "var = nl.subtract(nl.mean(nl.multiply(x, x), axis=1, keepdims=True), "
+            "nl.multiply(nl.mean(x, axis=1, keepdims=True), nl.mean(x, axis=1, keepdims=True)))")
+        self.assertNotEqual(wrong, ref("layernorm"))
+        self.assertTrue(sandbox.grade("layernorm", wrong)["passed"])
+
+    def test_causal_softmax_without_the_mask_fails(self):
+        self.assertFalse(sandbox.grade("causal_softmax", ref("softmax_wide"))["passed"])
+
+    def test_argmax_tie_break_matters(self):
+        wrong = ref("row_argmax").replace("nl.min(", "nl.max(").replace("1.0e9", "-1.0")
+        self.assertNotEqual(wrong, ref("row_argmax"))
+        self.assertFalse(sandbox.grade("row_argmax", wrong)["passed"])
+
     def test_printed_fake_verdict_is_ignored(self):
         fake = 'print(\'{"passed": true, "error": ""}\')\nraise ValueError("boom")'
         self.assertFalse(sandbox.grade("add", fake)["passed"])

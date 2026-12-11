@@ -10,6 +10,12 @@ ROWS = [1, 127, 129]
 EXTRA = {name: [[(n, 48)] * 2 for n in ROWS] for name in ("add", "scaled_relu")}
 EXTRA |= {name: [[(n, 48)] for n in ROWS] for name in ("row_sum", "col_sum", "rms_norm", "softmax")}
 EXTRA["matmul"] = [[(n, 129), (129, 8)] for n in ROWS]
+EXTRA["matmul_tn"] = [[(n, 129), (n, 8)] for n in ROWS]
+EXTRA["linear_relu"] = [[(n, 129), (129, 8), (1, 8)] for n in ROWS]
+EXTRA["swiglu"] = [[(n, 129), (129, 8), (129, 8)] for n in ROWS]
+EXTRA |= {name: [[(n, 48)] for n in ROWS] for name in ("layernorm", "row_argmax", "cumsum", "col_max", "col_l2_norm")}
+EXTRA["softmax_wide"] = [[(n, 700)] for n in ROWS] + [[(1, 2048)]]
+EXTRA["causal_softmax"] = [[(n, n)] for n in ROWS]
 
 # Input profiles: name -> (scale, offset). "large" overflows an unstabilised exp; "tiny" exposes epsilon.
 PROFILES = {"normal": (1, 0), "large": (10, 100), "tiny": (1e-3, 0), "zero": (0, 0)}
