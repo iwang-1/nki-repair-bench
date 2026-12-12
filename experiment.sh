@@ -11,9 +11,16 @@ if [ -z "${CLAUDE_BIN:-}" ] && ! command -v claude >/dev/null; then
   CLAUDE_BIN=$(find "$HOME/Library/Application Support/Claude/claude-code" -type f -name claude -perm +111 | sort | tail -1)
   export CLAUDE_BIN
 fi
+out=results-v2.jsonl
+prev=""
+for arg in "$@"; do
+  if [ "$prev" = "--out" ]; then out=$arg; fi
+  case "$arg" in --out=*) out=${arg#--out=} ;; esac
+  prev=$arg
+done
 for memory in history fresh; do
   python3 agent.py --memory "$memory" --max-calls "${CALLS:-80}" "$@" &
   python3 agent.py --memory "$memory" --skill "$skill" --max-calls "${CALLS:-80}" "$@" &
 done
 wait
-python3 report.py
+python3 report.py "$out"

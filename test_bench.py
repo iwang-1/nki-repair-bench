@@ -37,14 +37,35 @@ class Bench(unittest.TestCase):
         self.assertNotEqual(wrong, ref("layernorm"))
         self.assertFalse(sandbox.grade("layernorm", wrong)["passed"])
 
-    def test_known_gap_raw_moment_variance_passes(self):
+    def test_cancellation_breaks_raw_moment_variance(self):
         # Documents a checker limit: variance as E[x^2] - mean^2 is accepted at the 2e-3 tolerance.
         wrong = ref("layernorm").replace(
             "var = nl.mean(nl.multiply(centred, centred), axis=1, keepdims=True)",
             "var = nl.subtract(nl.mean(nl.multiply(x, x), axis=1, keepdims=True), "
             "nl.multiply(nl.mean(x, axis=1, keepdims=True), nl.mean(x, axis=1, keepdims=True)))")
         self.assertNotEqual(wrong, ref("layernorm"))
-        self.assertTrue(sandbox.grade("layernorm", wrong)["passed"])
+        self.assertTrue(sandbox.grade("layernorm", wrong, protocol="strict")["passed"])
+        self.assertEqual(sandbox.grade("layernorm", wrong)["probe"], "cancellation")
+
+    def test_original_finite_sentinels_fail_below_their_floor(self):
+        for task in ("col_max", "causal_softmax"):
+            with self.subTest(task):
+                old = (HERE / "refs" / "v1" / f"{task}.py").read_text()
+                self.assertTrue(sandbox.grade(task, old, protocol="strict")["passed"])
+                self.assertEqual(sandbox.grade(task, old)["probe"], "finite_floor")
+
+    def test_archived_study_and_replay_match(self):
+        import json
+        import replay
+        source = replay.accepted([json.loads(line) for line in replay.STUDY.read_text().splitlines()])
+        evidence = json.loads(replay.EVIDENCE.read_text())
+        replay.validate(evidence, source)
+        self.assertEqual(replay.EVIDENCE.with_suffix(".md").read_text(), replay.markdown(evidence, source))
+        self.assertEqual(len(source), 203)
+        self.assertEqual(sum(v["passed"] for v in evidence["verdicts"]), 193)
+        evidence["verdicts"].pop()
+        with self.assertRaises(ValueError):
+            replay.validate(evidence, source)
 
     def test_causal_softmax_without_the_mask_fails(self):
         self.assertFalse(sandbox.grade("causal_softmax", ref("softmax_wide"))["passed"])

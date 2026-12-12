@@ -78,7 +78,7 @@ def main():
     p.add_argument("--tasks", nargs="*", default=list(TASKS))
     p.add_argument("--max-calls", type=int, help="hard cap on model calls for this variant; a run only starts "
                    "if all its rounds still fit under the cap")
-    p.add_argument("--out", type=Path, default=Path("results.jsonl"))
+    p.add_argument("--out", type=Path, default=Path("results-v2.jsonl"))
     args = p.parse_args()
     system = SYSTEM + (f"\n\nReference:\n{args.skill.read_text()}" if args.skill else "")
     variant = f"{args.model} memory={args.memory} docs={args.skill.parent.name if args.skill else 'none'}"
@@ -87,6 +87,8 @@ def main():
     if args.out.exists():
         for line in args.out.read_text().splitlines():
             r = json.loads(line)
+            if r.get("protocol", "strict") != sandbox.DEFAULT_PROTOCOL:
+                p.error("cannot mix grader versions in a study, choose a new --out file")
             if r["variant"] == variant and r["task"] in args.tasks:
                 seen[(r["trial"], r["task"])] = r["rounds"]
     calls = sum(seen.values())
@@ -101,7 +103,7 @@ def main():
             r = solve(task, lambda s, u: claude(args.model, s, u), system, args.memory, args.rounds)
             calls += r["rounds"]
             with args.out.open("a") as f:
-                f.write(json.dumps({"variant": variant, "task": task, "trial": trial, **r}) + "\n")
+                f.write(json.dumps({"protocol": sandbox.DEFAULT_PROTOCOL, "variant": variant, "task": task, "trial": trial, **r}) + "\n")
             print(variant, task, trial, "PASS" if r["passed"] else "FAIL", f"rounds={r['rounds']}", f"calls={calls}", flush=True)
 
 

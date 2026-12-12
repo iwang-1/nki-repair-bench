@@ -60,7 +60,9 @@ def verdict(kernel, name, cases):
 def main():
     results = []
     for path in sorted(Path("refs").glob("*.py")):
-        name, source = path.stem, path.read_text()
+        # Preserve the original mutation population after reference repairs.
+        legacy = path.parent / "v1" / path.name
+        name, source = path.stem, (legacy if legacy.exists() else path).read_text()
         ref = load(source)
         for level, cases in checkers(name).items():
             assert verdict(ref, name, cases) == "passed", f"{level} checker rejects the correct {name} kernel"

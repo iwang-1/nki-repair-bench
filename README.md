@@ -18,7 +18,33 @@ that has been tested against planted bugs, and one model study. Two design choic
 This is a small research harness, not a Trainium performance benchmark. Everything here is graded for
 correctness in the simulator only.
 
-## Results at a glance
+## Can a passing kernel still be wrong?
+
+**10 of 203 previously accepted final attempts failed new numerical checks.**
+The same submissions passed the original cases again. Seven failed on values below
+a finite sentinel, two failed when a future position held the largest score, and one
+lost variance to cancellation. The review also caught finite-sentinel errors in two
+of the benchmark's own reference implementations.
+
+For example, a row alternating between `4096 − 0.125` and `4096 + 0.125`
+has variance `1/64`. In float32, subtracting the square of the mean from
+the mean square can erase that difference. Centering before squaring preserves it.
+The new [probes](probes.py) use this case alongside tile boundaries, ties,
+mixed scales and a second seed across all 17 tasks.
+
+```sh
+python3 replay.py --verify     # check the archived inputs, grader hashes and verdict table offline
+python3 replay.py --workers 2  # run the saved kernels in Docker after the quickstart build
+```
+
+[Ten failing submissions](evidence/replay.md#first-failing-probes) · [All verdicts](evidence/replay.json) · [Replay code](replay.py)
+
+The **strict-v2** checker runs every original case followed by the new probes.
+These checks were designed after the original study. The replay gave the model
+no feedback or additional repair attempts. It measures the sensitivity of the
+grader on recorded submissions, without making a new model call.
+
+## Original study with the strict checker
 
 All numbers come from files in this repo (`results.jsonl`, `mutants.jsonl`, `analysis.txt`, `scan.txt`).
 
@@ -62,8 +88,8 @@ All numbers come from files in this repo (`results.jsonl`, `mutants.jsonl`, `ana
 2. `sandbox.py` runs the code in a container with no network, a read-only filesystem and no
    capabilities. A random nonce marks the verdict line, so a kernel that prints a fake verdict is ignored.
 3. `check.py` grades against the oracle on the shown shape, hidden shapes, and edge shapes of 1, 127 and
-   129 rows. Inputs come in four profiles (normal, large offset, tiny, all zero). The output starts as
-   NaN, so an element the kernel never writes fails.
+   129 rows. The original inputs come in four profiles (normal, large offset, tiny, all zero). The output starts as
+   NaN, so an element the kernel never writes fails. The default grader then applies the strict-v2 probes.
 4. The error text (a Python traceback from the simulator, or a wrong-output message) goes back to the
    model.
 
@@ -85,12 +111,13 @@ Run the model study (this makes model calls; `CALLS` caps each of the four setti
 
 ```sh
 CALLS=80 ./experiment.sh --tasks matmul_tn layernorm   # any task names; omit --tasks for all 17
-python3 analysis.py        # per-task table and error classes
-python3 scan.py            # check recorded kernels for access to the grader
+python3 analysis.py        # original study breakdown
+python3 scan.py            # scan the original recorded kernels
 ```
 
-`agent.py` resumes from `results.jsonl`: runs already recorded are skipped and their calls count toward
-the cap.
+New runs resume from `results-v2.jsonl`. The original `results.jsonl` remains the input to
+the historical analyses. The runner refuses to mix protocols in one file. Existing trials
+count toward the call cap.
 
 ## The tasks
 
@@ -216,8 +243,8 @@ changes: `softmax`, `softmax_wide` and `causal_softmax` adding the row maximum i
 `rms_norm`, `layernorm` and `col_l2_norm` set to 0 or changed in size, an epsilon subtracted instead of added, and the `col_max` seed changed to 0 (wrong for columns whose maximum is negative).
 Those need the large, tiny or all-zero input profiles.
 
-One known gap, recorded as a test (`test_known_gap_raw_moment_variance_passes`): a `layernorm` that takes the
-variance as `E[x^2] - mean^2` passes the strict checker, because the 2e-3 tolerance absorbs the rounding.
+One gap in the original protocol, covered by `test_cancellation_breaks_raw_moment_variance`, is that a `layernorm` that takes the
+variance as `E[x^2] - mean^2` passes the strict checker, because the 2e-3 tolerance absorbs the rounding on the original cases. The new cancellation probe rejects it.
 
 ### Scan of recorded kernels
 

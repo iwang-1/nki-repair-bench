@@ -1,0 +1,1058 @@
+{
+  "sha256": {
+    "results.jsonl": "50c2553f8f5ebb12b320989e3d3fb275793ba3d55482e725b7f4674762ec47ff",
+    "Dockerfile": "4ed27d483d7a76e8ce257b962b395febe077e01cb87d8b6bdc1dfe8a66f4c1ba",
+    "grade.py": "6a23e337de0034c67f95e8dfdbd2c33bac8dedbdcc93744766d457655d4f666e",
+    "check.py": "9e7bfae39e64214488e21bc1a68575d4c06900aa72d28b664255cb6293f42f41",
+    "probes.py": "047df48cce43d35c37257d7eea8739a65be4309100b1218a5a58e818f843a8c6",
+    "tasks.py": "a4c715e828d644bf9fd7aa28a433515437af92d04ecf5ffe95f5279c36788558",
+    "sandbox.py": "55dcf6ce08fd340bff42d54593baea105f6f058377337cc44e15e3d7ce93db15"
+  },
+  "verdicts": [
+    {
+      "line": 1,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 2,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 3,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 4,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 5,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 6,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 7,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 8,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 9,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 10,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 11,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 12,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 13,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 14,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 15,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 16,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 17,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 18,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 19,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 20,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 21,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 22,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 23,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 24,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 25,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 26,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 27,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 28,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 29,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 30,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 31,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 32,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 33,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 34,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 35,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 36,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 37,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 38,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 39,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 40,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 41,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 42,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 43,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 44,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 45,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 46,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 47,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 48,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 49,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 50,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 51,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 52,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 53,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 54,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 55,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 56,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 57,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 58,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 59,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 60,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 61,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 62,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 63,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 64,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 65,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 66,
+      "task": "add",
+      "passed": true
+    },
+    {
+      "line": 67,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 68,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 69,
+      "task": "scaled_relu",
+      "passed": true
+    },
+    {
+      "line": 70,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 71,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 72,
+      "task": "row_sum",
+      "passed": true
+    },
+    {
+      "line": 73,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 74,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 75,
+      "task": "col_sum",
+      "passed": true
+    },
+    {
+      "line": 76,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 77,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 78,
+      "task": "rms_norm",
+      "passed": true
+    },
+    {
+      "line": 79,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 80,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 81,
+      "task": "softmax",
+      "passed": true
+    },
+    {
+      "line": 82,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 83,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 84,
+      "task": "matmul",
+      "passed": true
+    },
+    {
+      "line": 85,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 86,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 87,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 88,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 89,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 90,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 91,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 92,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 93,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 94,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 95,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 96,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 97,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 98,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 99,
+      "task": "causal_softmax",
+      "passed": false,
+      "probe": "finite_floor",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(129, 129)] with finite_floor inputs: output buffer: 16256/16641 values differ, first at (0, 0): expected 1, got 0"
+    },
+    {
+      "line": 100,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 101,
+      "task": "causal_softmax",
+      "passed": false,
+      "probe": "future_peak",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(257, 257)] with future_peak inputs: output buffer: 65792/66049 values differ, first at (0, 0): expected 1, got nan"
+    },
+    {
+      "line": 102,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 103,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 104,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 105,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 106,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 107,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 108,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 109,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 110,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 111,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 112,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 113,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 114,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 115,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 116,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 117,
+      "task": "causal_softmax",
+      "passed": false,
+      "probe": "finite_floor",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(129, 129)] with finite_floor inputs: output buffer: 16512/16641 values differ, first at (0, 0): expected 1, got 0.007751938"
+    },
+    {
+      "line": 118,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 119,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 120,
+      "task": "causal_softmax",
+      "passed": true
+    },
+    {
+      "line": 121,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 122,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 123,
+      "task": "layernorm",
+      "passed": false,
+      "probe": "cancellation",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(129, 64)] with cancellation inputs: output buffer: 8256/8256 values differ, first at (0, 0): expected -0.9996802, got -39.52847"
+    },
+    {
+      "line": 124,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 125,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 126,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 127,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 128,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 129,
+      "task": "causal_softmax",
+      "passed": false,
+      "probe": "finite_floor",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(129, 129)] with finite_floor inputs: output buffer: 16512/16641 values differ, first at (0, 0): expected 1, got 0"
+    },
+    {
+      "line": 130,
+      "task": "causal_softmax",
+      "passed": false,
+      "probe": "finite_floor",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(129, 129)] with finite_floor inputs: output buffer: 16512/16641 values differ, first at (0, 0): expected 1, got 0"
+    },
+    {
+      "line": 131,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 132,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 133,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 134,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 135,
+      "task": "col_max",
+      "passed": false,
+      "probe": "finite_floor",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(257, 128)] with finite_floor inputs: output buffer: 128/128 values differ, first at (0, 0): expected -3.25e+38, got -3e+38"
+    },
+    {
+      "line": 136,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 137,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 138,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 139,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 140,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 141,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 142,
+      "task": "col_max",
+      "passed": false,
+      "probe": "finite_floor",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(257, 128)] with finite_floor inputs: output buffer: 128/128 values differ, first at (0, 0): expected -3.25e+38, got -3e+38"
+    },
+    {
+      "line": 143,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 144,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 145,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 146,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 147,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 148,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 149,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 150,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 151,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 152,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 153,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 154,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 155,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 156,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 157,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 158,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 159,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 160,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 161,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 162,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 163,
+      "task": "causal_softmax",
+      "passed": false,
+      "probe": "future_peak",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(257, 257)] with future_peak inputs: output buffer: 48768/66049 values differ, first at (0, 0): expected 1, got nan"
+    },
+    {
+      "line": 164,
+      "task": "causal_softmax",
+      "passed": false,
+      "probe": "finite_floor",
+      "kind": "wrong output",
+      "error": "wrong output for input shapes [(129, 129)] with finite_floor inputs: output buffer: 16512/16641 values differ, first at (0, 0): expected 1, got 0"
+    },
+    {
+      "line": 165,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 166,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 167,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 168,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 169,
+      "task": "causal_softmax",
+      "passed": true
+    },
+    {
+      "line": 170,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 171,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 172,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 173,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 174,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 175,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 176,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 177,
+      "task": "causal_softmax",
+      "passed": true
+    },
+    {
+      "line": 178,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 179,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 180,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 181,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 183,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 184,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 185,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 186,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 187,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 188,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 189,
+      "task": "matmul_tn",
+      "passed": true
+    },
+    {
+      "line": 190,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 191,
+      "task": "linear_relu",
+      "passed": true
+    },
+    {
+      "line": 192,
+      "task": "causal_softmax",
+      "passed": true
+    },
+    {
+      "line": 193,
+      "task": "swiglu",
+      "passed": true
+    },
+    {
+      "line": 194,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 195,
+      "task": "layernorm",
+      "passed": true
+    },
+    {
+      "line": 196,
+      "task": "softmax_wide",
+      "passed": true
+    },
+    {
+      "line": 197,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 198,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 199,
+      "task": "causal_softmax",
+      "passed": true
+    },
+    {
+      "line": 200,
+      "task": "col_l2_norm",
+      "passed": true
+    },
+    {
+      "line": 201,
+      "task": "row_argmax",
+      "passed": true
+    },
+    {
+      "line": 202,
+      "task": "cumsum",
+      "passed": true
+    },
+    {
+      "line": 203,
+      "task": "col_max",
+      "passed": true
+    },
+    {
+      "line": 204,
+      "task": "col_l2_norm",
+      "passed": true
+    }
+  ]
+}

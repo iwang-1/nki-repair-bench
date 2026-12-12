@@ -6,11 +6,15 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from check import DEFAULT_PROTOCOL, PROTOCOLS
+
 HERE = Path(__file__).parent
 IMAGE = "nki-repair-bench"
 
 
-def grade(task, source, timeout=240):
+def grade(task, source, timeout=240, protocol=DEFAULT_PROTOCOL):
+    if protocol not in PROTOCOLS:
+        raise ValueError(f"unknown protocol {protocol!r}")
     nonce = secrets.token_hex(8)
     name = f"nkib-{nonce}"
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
@@ -23,8 +27,9 @@ def grade(task, source, timeout=240):
             "-v", f"{HERE / 'grade.py'}:/bench/grade.py:ro",
             "-v", f"{HERE / 'tasks.py'}:/bench/tasks.py:ro",
             "-v", f"{HERE / 'check.py'}:/bench/check.py:ro",
+            "-v", f"{HERE / 'probes.py'}:/bench/probes.py:ro",
             "-v", f"{tmp}/candidate.py:/bench/candidate.py:ro",
-            IMAGE, "python", "/bench/grade.py", task, "/bench/candidate.py", nonce,
+            IMAGE, "python", "/bench/grade.py", task, "/bench/candidate.py", nonce, protocol,
         ]
         try:
             done = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
