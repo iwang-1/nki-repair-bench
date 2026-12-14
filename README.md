@@ -75,17 +75,15 @@ python3 replay.py --workers 2  # rerun the saved kernels in Docker
 ## Architecture
 
 ```mermaid
-flowchart TD
-    T["tasks.py<br/>spec, shapes, NumPy oracle"] --> A["agent.py"]
-    A -- "prompt" --> M["claude -p<br/>no tools, empty directory"]
-    M -- "kernel source" --> S
-    subgraph S["Docker sandbox: no network, read-only, no capabilities"]
-        G["grade.py<br/>nki.simulate"] --> C["check.py + probes.py<br/>hidden shapes, edge inputs"]
-    end
-    C -- "pass" --> R["results file"]
-    C -- "error text, up to 4 rounds" --> A
+flowchart LR
+    T["tasks.py"] --> A["agent.py"]
+    A -- "prompt" --> M["claude -p<br/>no tools"]
+    M -- "kernel" --> G["Docker sandbox<br/>nki.simulate<br/>check.py + probes.py"]
+    G -- "pass" --> R["results file"]
+    G -- "error, up to 4 rounds" --> A
 ```
 
+- **Sandbox:** no network, read-only filesystem, no capabilities.
 - **Memory:** `--memory history` shows every earlier attempt and error, `fresh` only the latest.
 - **Grading:** shown, hidden and edge shapes (1, 127, 129 rows) with normal, large, tiny and zero inputs.
   Output starts as NaN, so an unwritten element fails.
