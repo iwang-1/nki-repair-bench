@@ -33,10 +33,16 @@ def grade(name, path, protocol=DEFAULT_PROTOCOL):
 
 
 if __name__ == "__main__":
-    name, path, nonce = sys.argv[1:4]
+    name, path = sys.argv[1:3]
+    # The nonce arrives on stdin, not argv, so the kernel cannot read it from sys.argv or /proc.
+    nonce = sys.stdin.readline().strip()
+    sys.stdin.close()
+    # From here on, a missing verdict means the kernel ended the process.
+    print(nonce + "ready", flush=True)
     try:
-        verdict = grade(name, path, *sys.argv[4:])
+        verdict = grade(name, path, *sys.argv[3:])
     except BaseException:
         verdict = {"passed": False, "error": traceback.format_exc()[-1500:]}
-    # The nonce stops a kernel's own prints from being read as the verdict.
+    # The nonce keeps a kernel's ordinary prints from being read as the verdict. Code in this
+    # process can still dig it out of the stack, which is why scan.py reads recorded kernels.
     print(nonce + json.dumps(verdict))

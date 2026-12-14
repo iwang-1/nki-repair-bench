@@ -32,8 +32,9 @@ def prompt(task, attempts, memory):
 
 
 def extract(reply):
-    blocks = re.findall(r"```(?:python)?\s*\n(.*?)```", reply, re.S)
-    return blocks[-1] if blocks else reply
+    blocks = re.findall(r"```[\w+-]*[ \t]*\n(.*?)```", reply, re.S)
+    # A reply can close a fence it never opened; that stray line is not code.
+    return blocks[-1] if blocks else re.sub(r"(?m)^[ \t]*```[\w+-]*[ \t]*$", "", reply)
 
 
 def claude(model, system, user):

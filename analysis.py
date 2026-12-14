@@ -30,7 +30,8 @@ def tables(rows):
         for docs in ("neuron-nki-writing", "none"):
             rs = [r for r in rows if r["task"] == task and r["variant"].endswith(f"docs={docs}")]
             won = [r["rounds"] for r in rs if r["passed"]]
-            cells += [f"{sum(n == 1 for n in won)}/{len(rs)}", f"{sum(r['rounds'] for r in rs) / len(rs):.2f}"]
+            mean = f"{sum(r['rounds'] for r in rs) / len(rs):.2f}" if rs else "-"
+            cells += [f"{sum(n == 1 for n in won)}/{len(rs)}", mean]
             if docs == "none":
                 cells.append(f"{len(rs) - len(won)}")
         out.append(f"| {task} | " + " | ".join(cells) + " |")

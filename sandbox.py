@@ -20,7 +20,7 @@ def grade(task, source, timeout=240, protocol=DEFAULT_PROTOCOL):
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         (Path(tmp) / "candidate.py").write_text(source)
         cmd = [
-            "docker", "run", "--rm", "--name", name, "--platform", "linux/amd64",
+            "docker", "run", "-i", "--rm", "--name", name, "--platform", "linux/amd64",
             "--network", "none", "--read-only", "--tmpfs", "/tmp",
             "--cap-drop", "ALL", "--memory", "4g", "--pids-limit", "256",
             "-e", "PYTHONWARNINGS=ignore", "-e", "PYTHONDONTWRITEBYTECODE=1",
@@ -29,15 +29,20 @@ def grade(task, source, timeout=240, protocol=DEFAULT_PROTOCOL):
             "-v", f"{HERE / 'check.py'}:/bench/check.py:ro",
             "-v", f"{HERE / 'probes.py'}:/bench/probes.py:ro",
             "-v", f"{tmp}/candidate.py:/bench/candidate.py:ro",
-            IMAGE, "python", "/bench/grade.py", task, "/bench/candidate.py", nonce, protocol,
+            IMAGE, "python", "/bench/grade.py", task, "/bench/candidate.py", protocol,
         ]
         try:
-            done = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+            done = subprocess.run(cmd, input=nonce + "\n", capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             subprocess.run(["docker", "kill", name], capture_output=True)
             return {"passed": False, "error": f"timed out after {timeout}s"}
+    started = False
     for line in done.stdout.splitlines():
-        if line.startswith(nonce):
+        if line == nonce + "ready":
+            started = True
+        elif line.startswith(nonce):
             return json.loads(line[len(nonce):])
-    # No verdict means the harness itself broke; do not score that as a model failure.
+    if started:
+        return {"passed": False, "error": f"the kernel ended the grader process (exit code {done.returncode})"}
+    # The grader never started, so the harness is broken; do not score that as a model failure.
     raise RuntimeError(f"grader produced no verdict: {done.stderr[-800:]}")

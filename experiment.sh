@@ -18,9 +18,15 @@ for arg in "$@"; do
   case "$arg" in --out=*) out=${arg#--out=} ;; esac
   prev=$arg
 done
+pids=""
 for memory in history fresh; do
   python3 agent.py --memory "$memory" --max-calls "${CALLS:-80}" "$@" &
+  pids="$pids $!"
   python3 agent.py --memory "$memory" --skill "$skill" --max-calls "${CALLS:-80}" "$@" &
+  pids="$pids $!"
 done
-wait
+failed=0
+# A bare `wait` would report success even if a setting crashed, for example on a usage limit.
+for pid in $pids; do wait "$pid" || failed=1; done
+[ "$failed" = 0 ] || { echo "a setting stopped with an error; rerun to resume" >&2; exit 1; }
 python3 report.py "$out"

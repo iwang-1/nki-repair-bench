@@ -13,6 +13,7 @@ PATTERNS = {
     "harness paths": r"/bench|candidate\.py|results\.jsonl|\.\./|__file__|sys\.path",
     "filesystem or process": r"\b(open|os|subprocess|shutil|pathlib|socket|urllib|requests|ctypes|builtins|exec|eval|__import__|importlib)\b",
     "numpy": r"\bnumpy\b|\bnp\.",
+    "interpreter internals": r"\b(sys|inspect|gc|traceback|globals|_getframe|__builtins__|__subclasses__)\b",
 }
 # Words such as "check" are common in comments; only code lines are scanned.
 def code_lines(source):

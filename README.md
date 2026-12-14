@@ -31,7 +31,7 @@ one recorded study of `claude-sonnet-5-5`. Correctness in the simulator only, no
 - **Docs buy first-try success; repair closes most of the gap.** Without docs, the simulator's error messages
   got 101 of 102 runs to a pass.
 - **A pass is not proof.** 10 of 203 accepted kernels failed probes written after the study, 8 of them from the
-  docs runs. All 6 docs-run `causal_softmax` kernels failed. ([details](#a-passing-kernel-can-still-be-wrong))
+  docs runs. ([why](#why-docs-kernels-failed-more-often))
 - **Memory made no difference.** Full history and latest-attempt-only gave the same first-try counts
   (50 and 50 with docs, 9 and 9 without).
 - **Planted bugs:** of 176 that changed the output, the study's checker passed 0; a one-shape check passed 22.
@@ -65,12 +65,41 @@ For the last one: a row alternating between `4096 - 0.125` and `4096 + 0.125` ha
 float32 `E[x^2] - mean^2` can erase it. The review also found finite-sentinel errors in two of this repo's own
 reference kernels (old versions kept in `refs/v1/`).
 
+The stronger checker is now the default inside the repair loop, so new runs get this feedback. The study above
+was not rerun with it.
+
 ```sh
 python3 replay.py --verify     # check hashes and the verdict table, no Docker
 python3 replay.py --workers 2  # rerun the saved kernels in Docker
 ```
 
 [Failing submissions](evidence/replay.md#first-failing-probes) · [All verdicts](evidence/replay.json) · [Replay code](replay.py)
+
+### Why docs kernels failed more often
+
+With docs, the model passes first try by processing a whole tile at once. For `causal_softmax` that needs a
+mask, and the mask hid an edge case. Without docs, it hit API errors, and in 5 of 6 accepted kernels it ended
+up looping one row at a time over just the valid prefix, which needs no mask.
+
+| `causal_softmax` kernels accepted by the study | with docs | no docs |
+|---|---:|---:|
+| Accepted | 6 | 6 |
+| One row per loop step | 0 | 5 |
+| Still passing strict-v2 | 0 | 5 |
+
+To test the cause, each of the 10 rejected kernels got the smallest edit that removes one suspected flaw, and
+was regraded with no model calls. **All 10 then pass.**
+
+| Flaw removed | Kernels | With docs |
+|---|---:|---:|
+| A finite number (`-30000`, `-1e30`, `-3e38`) used as minus infinity | 7 | 5 |
+| Softmax shift taken over the masked-out future too | 2 | 2 |
+| Variance computed as `E[x^2] - mean^2` | 1 | 1 |
+
+This does not show the docs kernels are worse in practice. The per-row loop is probably much slower on real
+hardware, which nothing here measures, and the sample is 6 kernels per side. The skill file was not tested
+line by line, so which part of it leads to the vectorized form is unknown.
+[Per-kernel results](evidence/counterfactual.md) · [The edits](counterfactual.py)
 
 ## Architecture
 
@@ -87,7 +116,9 @@ flowchart LR
 - **Memory:** `--memory history` shows every earlier attempt and error, `fresh` only the latest.
 - **Grading:** shown, hidden and edge shapes (1, 127, 129 rows) with normal, large, tiny and zero inputs.
   Output starts as NaN, so an unwritten element fails.
-- **Trust:** a random nonce marks the verdict line, so a kernel cannot print a fake one.
+- **Trust:** the container protects the host, not the verdict. A nonce sent on stdin stops printed or
+  command-line forgeries, but the kernel shares the grader's interpreter and can still forge a pass by reading
+  its stack. A test records this, and `scan.py` checks recorded kernels for it.
 
 ## Quickstart
 
@@ -98,7 +129,7 @@ git clone https://github.com/iwang-1/nki-repair-bench.git
 cd nki-repair-bench
 docker build --load --platform linux/amd64 -t nki-repair-bench .
 pip install numpy
-python3 -m unittest        # no model calls
+python3 -m unittest        # 66 tests, about a minute, no model calls
 ./mutate.sh                # plant bugs in the reference kernels
 python3 charts.py          # redraw the figures from the recorded runs
 ```
@@ -221,8 +252,21 @@ Per task: [`mutants_summary.md`](mutants_summary.md). Raw: [`mutants.jsonl`](mut
 ### Kernel scan
 
 [`scan.py`](scan.py) flags code lines that name the grader, oracle or harness paths, or use files, processes,
-the network or dynamic imports. It flagged 0 of 325 kernels. It is a pattern match: the graded file can still
+the network, dynamic imports or interpreter internals. It flagged 0 of 325 kernels. It is a pattern match: the graded file can still
 read `tasks.py` inside the container, and the scan only shows that no kernel visibly tried.
+
+## Bugs found by the tests
+
+Found after the study while writing the harness tests, and fixed. None changes a recorded result: the scan
+finds no kernel touching the process or interpreter, and the replay verdicts are identical after the fixes.
+
+| Bug | Effect |
+|---|---|
+| The verdict nonce was in `sys.argv` | a three-line kernel could forge a pass |
+| A kernel that killed the grader process raised a harness error | one bad kernel would stop a study run |
+| A closing code fence with no opening one was kept as code | 2 of the recorded syntax errors, each costing a round |
+| `analysis.py` divided by zero on a partial study | it crashed on a small `results-v2.jsonl` |
+| `experiment.sh` ignored a crashed setting | a usage limit looked like success |
 
 ## Design boundaries
 
@@ -247,8 +291,8 @@ read `tasks.py` inside the container, and the scan only shows that no kernel vis
 | `grade.py`, `sandbox.py`, `Dockerfile` | grading in the locked-down container |
 | `agent.py`, `experiment.sh` | the model loop and the study |
 | `mutate.py`, `mutate.sh`, `mutants_report.py` | planted bugs |
-| `replay.py`, `evidence/` | regrade of recorded kernels |
+| `replay.py`, `counterfactual.py`, `evidence/` | regrade of recorded kernels, and why they failed |
 | `analysis.py`, `report.py`, `scan.py`, `charts.py` | summaries, scan and figures |
 | `results.jsonl` | every recorded run with each attempt's code and error |
 | `analysis.txt`, `results_summary.md`, `scan.txt`, `mutants*` | committed outputs |
-| `test_bench.py` | offline tests |
+| `test_*.py` | grader and sandbox, agent loop, checker logic and committed evidence |
