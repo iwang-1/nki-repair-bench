@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import agent
+import charts
 import sandbox
 from report import table
 from scan import scan
@@ -102,6 +103,11 @@ class Bench(unittest.TestCase):
         self.assertEqual(scan([row(clean)]), (1, []))
         self.assertTrue(scan([row(peek)])[1])
         self.assertTrue(scan([row(clean + "data = open('/bench/tasks.py').read()")])[1])
+
+    def test_committed_figures_match_the_recorded_data(self):
+        for name, content in charts.render().items():
+            with self.subTest(name):
+                self.assertEqual((HERE / "docs" / name).read_text(), content, "run python3 charts.py")
 
     def test_report_counts(self):
         rows = [{"variant": "v", "passed": True, "rounds": 1}, {"variant": "v", "passed": False, "rounds": 4}]
