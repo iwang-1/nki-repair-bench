@@ -32,7 +32,6 @@ calls, capped at 150). The cap cut the no-docs side to 31 of 34 runs.
 | Runs | 34 | 31 |
 | Passed on the first try | **31** | **3** |
 | Passed within 4 rounds | **34** | **30** |
-| Mean NKI calls vs reference, `causal_softmax` (median) | 74 vs 38 | 3,339 vs 38 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/passed-by-round-dark.svg">
@@ -45,7 +44,8 @@ calls, capped at 150). The cap cut the no-docs side to 31 of 34 runs.
   docs runs. ([why](#why-docs-kernels-failed-more-often))
 - **The gap holds under the stronger checker.** All 3 first-try misses with docs were the new probes catching
   `causal_softmax` (2) and `col_max` (1) kernels with a finite floor; each was repaired in round 2. Without
-  docs, 4 of 10 harder tasks never passed first try, and one `causal_softmax` run never passed.
+  docs, 2 of 17 runs on the 10 harder tasks passed first try, and one `causal_softmax` run never passed
+  ([`analysis-v2.txt`](analysis-v2.txt)).
 - **"Passes" can hide heavy kernels.** Counting NKI calls per accepted kernel, 7 of 7 no-docs `causal_softmax`
   kernels and 7 of 7 `cumsum` kernels make more than 5 times the reference's calls, against 2 of 8 and 0 of 8
   with docs. ([table](#how-much-work-a-passing-kernel-does))
@@ -118,6 +118,45 @@ hardware, which nothing here measures, and the sample is 6 kernels per side. The
 line by line, so which part of it leads to the vectorized form is unknown.
 [Per-kernel results](evidence/counterfactual.md) · [The edits](counterfactual.py)
 
+## How much work a passing kernel does
+
+The checker only measures correctness, and the simulator has no timing model. As a rough proxy,
+[`opcount.py`](opcount.py) counts the NKI calls each accepted kernel makes on its task's shown input, in the
+same sandbox. A kernel is *heavy* above 5 times the reference kernel's count. Both study files are included
+(8 accepted kernels per task with docs, 7 or 8 without).
+
+- Heavy: no-docs `causal_softmax` 7 of 7, `cumsum` 7 of 7, `row_argmax` 5 of 7. With docs: `causal_softmax` 2 of 8, nothing else.
+- The heavy ones loop one row at a time, which a correctness check cannot see. Median `causal_softmax`:
+  3,339 calls without docs, 74 with docs, 38 for the reference.
+
+<details>
+<summary>All tasks</summary>
+
+| Task | Reference | With docs: median | With docs: heavy | No docs: median | No docs: heavy |
+|---|---:|---:|---:|---:|---:|
+| `add` | 28 | 34 | 0/8 | 28 | 0/8 |
+| `scaled_relu` | 41 | 53 | 0/8 | 41 | 0/8 |
+| `row_sum` | 24 | 28 | 0/8 | 26 | 0/8 |
+| `col_sum` | 28 | 35 | 0/8 | 28 | 0/8 |
+| `rms_norm` | 34 | 48 | 0/8 | 34 | 0/8 |
+| `softmax` | 34 | 48 | 0/8 | 34 | 0/8 |
+| `matmul` | 26 | 30 | 0/8 | 25 | 0/8 |
+| `matmul_tn` | 24 | 26 | 0/8 | 23.5 | 0/8 |
+| `linear_relu` | 30 | 37 | 0/8 | 30.5 | 0/8 |
+| `swiglu` | 34 | 43 | 0/8 | 36 | 0/8 |
+| `layernorm` | 36 | 60 | 0/8 | 40 | 0/8 |
+| `softmax_wide` | 34 | 48 | 0/8 | 34 | 0/8 |
+| `causal_softmax` | 38 | 74 | 2/8 | 3339 | 7/7 |
+| `row_argmax` | 36 | 54 | 0/8 | 441 | 5/7 |
+| `cumsum` | 28 | 40 | 0/8 | 150 | 7/7 |
+| `col_max` | 32 | 36 | 0/8 | 30 | 0/7 |
+| `col_l2_norm` | 43 | 71 | 0/8 | 45 | 0/7 |
+
+</details>
+
+Calls are not cycles: this ignores which engine runs what, memory traffic and tile size. It separates
+"one call per tile" from "one call per row", and nothing finer. [Per-kernel counts](evidence/opcounts.json)
+
 ## Architecture
 
 ```mermaid
@@ -146,7 +185,7 @@ git clone https://github.com/iwang-1/nki-repair-bench.git
 cd nki-repair-bench
 docker build --load --platform linux/amd64 -t nki-repair-bench .
 pip install numpy
-python3 -m unittest        # 66 tests, about a minute, no model calls
+python3 -m unittest        # 72 tests, about two minutes, no model calls
 ./mutate.sh                # plant bugs in the reference kernels
 python3 charts.py          # redraw the figures from the recorded runs
 ```
@@ -309,7 +348,8 @@ finds no kernel touching the process or interpreter, and the replay verdicts are
 | `agent.py`, `experiment.sh` | the model loop and the study |
 | `mutate.py`, `mutate.sh`, `mutants_report.py` | planted bugs |
 | `replay.py`, `counterfactual.py`, `evidence/` | regrade of recorded kernels, and why they failed |
-| `analysis.py`, `report.py`, `scan.py`, `charts.py` | summaries, scan and figures |
+| `analysis.py`, `report.py`, `scan.py`, `charts.py`, `perf.py`, `opcount.py` | summaries, scan, figures and call counts |
+| `results-v2.jsonl` | the rerun with the stronger checker; outputs in `analysis-v2.txt`, `results-v2_summary.md`, `scan-v2.txt` |
 | `results.jsonl` | every recorded run with each attempt's code and error |
 | `analysis.txt`, `results_summary.md`, `scan.txt`, `mutants*` | committed outputs |
 | `test_*.py` | grader and sandbox, agent loop, checker logic and committed evidence |
