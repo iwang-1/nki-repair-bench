@@ -10,6 +10,7 @@ import analysis
 import charts
 import check
 import counterfactual
+import perf
 import probes
 import replay
 from mutants_report import summarise
@@ -122,6 +123,24 @@ class Summaries(unittest.TestCase):
         self.assertIn("harness paths", hits("p = '/bench/x'"))
         self.assertIn("filesystem or process", hits("import os"))
         self.assertIn("interpreter internals", hits("import sys"))
+
+
+class Ops(unittest.TestCase):
+    def test_committed_op_counts_cover_every_accepted_kernel(self):
+        evidence = json.loads(perf.OUT.read_text())
+        self.assertEqual([(k["file"], k["line"]) for k in evidence["kernels"]],
+                         [(name, line) for name, line, _ in perf.accepted()])
+        self.assertEqual(set(evidence["reference"]), set(TASKS))
+        self.assertTrue(all(v > 0 for v in evidence["reference"].values()))
+        self.assertEqual(perf.OUT.with_suffix(".md").read_text(), perf.markdown(evidence))
+
+    def test_per_row_kernels_are_the_heavy_ones(self):
+        evidence = json.loads(perf.OUT.read_text())
+        heavy = {k["line"] for k in evidence["kernels"] if k["file"] == "results.jsonl" and k["task"] == "causal_softmax"
+                 and k["ops"] > perf.SLOW * evidence["reference"]["causal_softmax"]}
+        per_row = {line for name, line, row in perf.accepted() if name == "results.jsonl"
+                   and row["task"] == "causal_softmax" and counterfactual.per_row(row["attempts"][-1][0])}
+        self.assertTrue(per_row <= heavy)
 
 
 class Replay(unittest.TestCase):

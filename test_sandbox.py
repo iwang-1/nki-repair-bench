@@ -142,6 +142,28 @@ class Container(unittest.TestCase):
         self.assertIn("interpreter internals", {hit[4] for hit in flagged})
 
 
+class Ops(unittest.TestCase):
+    """The work proxy: NKI calls the kernel makes on its shown input."""
+
+    def test_counts_are_positive_and_repeatable(self):
+        first = sandbox.count_ops("add", ref("add"))
+        self.assertGreater(first["ops"], 0)
+        self.assertEqual(first, sandbox.count_ops("add", ref("add")))
+
+    def test_a_row_at_a_time_kernel_makes_far_more_calls(self):
+        per_row = ("import nki\nimport nki.language as nl\n\n@nki.jit\ndef kernel(a, b, out):\n"
+                   "    for i in range(a.shape[0]):\n"
+                   "        nl.store(out[i:i + 1], value=nl.add(nl.load(a[i:i + 1]), nl.load(b[i:i + 1])))\n"
+                   "    return out\n")
+        self.assertGreater(sandbox.count_ops("add", per_row)["ops"], 10 * sandbox.count_ops("add", ref("add"))["ops"])
+
+    def test_a_broken_kernel_reports_an_error_not_a_count(self):
+        self.assertIn("error", sandbox.count_ops("add", "raise ValueError('boom')"))
+
+    def test_the_container_limits_apply_to_the_counter_too(self):
+        self.assertIn("ended the grader process", sandbox.count_ops("add", "import os\nos._exit(0)")["error"])
+
+
 class Grader(unittest.TestCase):
     """Behaviour of the checks themselves on real kernels."""
 

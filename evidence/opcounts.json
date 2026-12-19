@@ -1,0 +1,1892 @@
+{
+ "reference": {
+  "add": 28,
+  "scaled_relu": 41,
+  "row_sum": 24,
+  "col_sum": 28,
+  "rms_norm": 34,
+  "softmax": 34,
+  "matmul": 26,
+  "matmul_tn": 24,
+  "linear_relu": 30,
+  "swiglu": 34,
+  "layernorm": 36,
+  "softmax_wide": 34,
+  "causal_softmax": 38,
+  "row_argmax": 36,
+  "cumsum": 28,
+  "col_max": 32,
+  "col_l2_norm": 43
+ },
+ "kernels": [
+  {
+   "file": "results.jsonl",
+   "line": 1,
+   "task": "add",
+   "docs": false,
+   "ops": 46
+  },
+  {
+   "file": "results.jsonl",
+   "line": 2,
+   "task": "add",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 3,
+   "task": "add",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 4,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results.jsonl",
+   "line": 5,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results.jsonl",
+   "line": 6,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results.jsonl",
+   "line": 7,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 24
+  },
+  {
+   "file": "results.jsonl",
+   "line": 8,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 24
+  },
+  {
+   "file": "results.jsonl",
+   "line": 9,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 10,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 11,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 27
+  },
+  {
+   "file": "results.jsonl",
+   "line": 12,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 13,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 14,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 15,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 16,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 17,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 18,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 19,
+   "task": "matmul",
+   "docs": false,
+   "ops": 23
+  },
+  {
+   "file": "results.jsonl",
+   "line": 20,
+   "task": "matmul",
+   "docs": false,
+   "ops": 29
+  },
+  {
+   "file": "results.jsonl",
+   "line": 21,
+   "task": "matmul",
+   "docs": false,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 22,
+   "task": "add",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 23,
+   "task": "add",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 24,
+   "task": "add",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 25,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 56
+  },
+  {
+   "file": "results.jsonl",
+   "line": 26,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 50
+  },
+  {
+   "file": "results.jsonl",
+   "line": 27,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 56
+  },
+  {
+   "file": "results.jsonl",
+   "line": 28,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 29,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 30,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 31,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 32,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 33,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 38
+  },
+  {
+   "file": "results.jsonl",
+   "line": 34,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results.jsonl",
+   "line": 35,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 36,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 80
+  },
+  {
+   "file": "results.jsonl",
+   "line": 37,
+   "task": "softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 38,
+   "task": "softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 39,
+   "task": "softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 40,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 41,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 42,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 43,
+   "task": "add",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 44,
+   "task": "add",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 45,
+   "task": "add",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 46,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results.jsonl",
+   "line": 47,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 47
+  },
+  {
+   "file": "results.jsonl",
+   "line": 48,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results.jsonl",
+   "line": 49,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 24
+  },
+  {
+   "file": "results.jsonl",
+   "line": 50,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 51,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 36
+  },
+  {
+   "file": "results.jsonl",
+   "line": 52,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 53,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 54,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 31
+  },
+  {
+   "file": "results.jsonl",
+   "line": 55,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 56,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 57,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 58,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 59,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 60,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 61,
+   "task": "matmul",
+   "docs": false,
+   "ops": 23
+  },
+  {
+   "file": "results.jsonl",
+   "line": 62,
+   "task": "matmul",
+   "docs": false,
+   "ops": 32
+  },
+  {
+   "file": "results.jsonl",
+   "line": 63,
+   "task": "matmul",
+   "docs": false,
+   "ops": 23
+  },
+  {
+   "file": "results.jsonl",
+   "line": 64,
+   "task": "add",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 65,
+   "task": "add",
+   "docs": true,
+   "ops": 46
+  },
+  {
+   "file": "results.jsonl",
+   "line": 66,
+   "task": "add",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 67,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 56
+  },
+  {
+   "file": "results.jsonl",
+   "line": 68,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 50
+  },
+  {
+   "file": "results.jsonl",
+   "line": 69,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 50
+  },
+  {
+   "file": "results.jsonl",
+   "line": 70,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 71,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 72,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 73,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 37
+  },
+  {
+   "file": "results.jsonl",
+   "line": 74,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 75,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 76,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 46
+  },
+  {
+   "file": "results.jsonl",
+   "line": 77,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 78,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 79,
+   "task": "softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 80,
+   "task": "softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 81,
+   "task": "softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 82,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 83,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 84,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 85,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 86,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 87,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 24
+  },
+  {
+   "file": "results.jsonl",
+   "line": 88,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 27
+  },
+  {
+   "file": "results.jsonl",
+   "line": 89,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 37
+  },
+  {
+   "file": "results.jsonl",
+   "line": 90,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 52
+  },
+  {
+   "file": "results.jsonl",
+   "line": 91,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 43
+  },
+  {
+   "file": "results.jsonl",
+   "line": 92,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 43
+  },
+  {
+   "file": "results.jsonl",
+   "line": 93,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 33
+  },
+  {
+   "file": "results.jsonl",
+   "line": 94,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 60
+  },
+  {
+   "file": "results.jsonl",
+   "line": 95,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 31
+  },
+  {
+   "file": "results.jsonl",
+   "line": 96,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 60
+  },
+  {
+   "file": "results.jsonl",
+   "line": 97,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 98,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 99,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 84
+  },
+  {
+   "file": "results.jsonl",
+   "line": 100,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 101,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 64
+  },
+  {
+   "file": "results.jsonl",
+   "line": 102,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 38
+  },
+  {
+   "file": "results.jsonl",
+   "line": 103,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 105
+  },
+  {
+   "file": "results.jsonl",
+   "line": 104,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 40
+  },
+  {
+   "file": "results.jsonl",
+   "line": 105,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 36
+  },
+  {
+   "file": "results.jsonl",
+   "line": 106,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 38
+  },
+  {
+   "file": "results.jsonl",
+   "line": 107,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results.jsonl",
+   "line": 108,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 32
+  },
+  {
+   "file": "results.jsonl",
+   "line": 109,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 110,
+   "task": "col_max",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results.jsonl",
+   "line": 111,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 112,
+   "task": "col_max",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 113,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 74
+  },
+  {
+   "file": "results.jsonl",
+   "line": 114,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 71
+  },
+  {
+   "file": "results.jsonl",
+   "line": 115,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 116,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 117,
+   "task": "causal_softmax",
+   "docs": false,
+   "ops": 803
+  },
+  {
+   "file": "results.jsonl",
+   "line": 118,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 36
+  },
+  {
+   "file": "results.jsonl",
+   "line": 119,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 52
+  },
+  {
+   "file": "results.jsonl",
+   "line": 120,
+   "task": "causal_softmax",
+   "docs": false,
+   "ops": 3851
+  },
+  {
+   "file": "results.jsonl",
+   "line": 121,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 43
+  },
+  {
+   "file": "results.jsonl",
+   "line": 122,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 43
+  },
+  {
+   "file": "results.jsonl",
+   "line": 123,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 64
+  },
+  {
+   "file": "results.jsonl",
+   "line": 124,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 60
+  },
+  {
+   "file": "results.jsonl",
+   "line": 125,
+   "task": "row_argmax",
+   "docs": false,
+   "ops": 75
+  },
+  {
+   "file": "results.jsonl",
+   "line": 126,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 127,
+   "task": "row_argmax",
+   "docs": false,
+   "ops": 440
+  },
+  {
+   "file": "results.jsonl",
+   "line": 128,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 129,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 52
+  },
+  {
+   "file": "results.jsonl",
+   "line": 130,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 52
+  },
+  {
+   "file": "results.jsonl",
+   "line": 131,
+   "task": "cumsum",
+   "docs": false,
+   "ops": 150
+  },
+  {
+   "file": "results.jsonl",
+   "line": 132,
+   "task": "cumsum",
+   "docs": false,
+   "ops": 151
+  },
+  {
+   "file": "results.jsonl",
+   "line": 133,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 54
+  },
+  {
+   "file": "results.jsonl",
+   "line": 134,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 76
+  },
+  {
+   "file": "results.jsonl",
+   "line": 135,
+   "task": "col_max",
+   "docs": false,
+   "ops": 33
+  },
+  {
+   "file": "results.jsonl",
+   "line": 136,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 40
+  },
+  {
+   "file": "results.jsonl",
+   "line": 137,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results.jsonl",
+   "line": 138,
+   "task": "col_max",
+   "docs": false,
+   "ops": 29
+  },
+  {
+   "file": "results.jsonl",
+   "line": 139,
+   "task": "col_l2_norm",
+   "docs": false,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 140,
+   "task": "col_max",
+   "docs": true,
+   "ops": 21
+  },
+  {
+   "file": "results.jsonl",
+   "line": 141,
+   "task": "col_l2_norm",
+   "docs": false,
+   "ops": 42
+  },
+  {
+   "file": "results.jsonl",
+   "line": 142,
+   "task": "col_max",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results.jsonl",
+   "line": 143,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 23
+  },
+  {
+   "file": "results.jsonl",
+   "line": 144,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 71
+  },
+  {
+   "file": "results.jsonl",
+   "line": 145,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 71
+  },
+  {
+   "file": "results.jsonl",
+   "line": 146,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 147,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 148,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 149,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 29
+  },
+  {
+   "file": "results.jsonl",
+   "line": 150,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 38
+  },
+  {
+   "file": "results.jsonl",
+   "line": 151,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 33
+  },
+  {
+   "file": "results.jsonl",
+   "line": 152,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 43
+  },
+  {
+   "file": "results.jsonl",
+   "line": 153,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 43
+  },
+  {
+   "file": "results.jsonl",
+   "line": 154,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 31
+  },
+  {
+   "file": "results.jsonl",
+   "line": 155,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results.jsonl",
+   "line": 156,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 56
+  },
+  {
+   "file": "results.jsonl",
+   "line": 157,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 37
+  },
+  {
+   "file": "results.jsonl",
+   "line": 158,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 60
+  },
+  {
+   "file": "results.jsonl",
+   "line": 159,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 160,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 161,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 162,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 29
+  },
+  {
+   "file": "results.jsonl",
+   "line": 163,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 316
+  },
+  {
+   "file": "results.jsonl",
+   "line": 164,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 96
+  },
+  {
+   "file": "results.jsonl",
+   "line": 165,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 54
+  },
+  {
+   "file": "results.jsonl",
+   "line": 166,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 38
+  },
+  {
+   "file": "results.jsonl",
+   "line": 167,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 40
+  },
+  {
+   "file": "results.jsonl",
+   "line": 168,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results.jsonl",
+   "line": 169,
+   "task": "causal_softmax",
+   "docs": false,
+   "ops": 3339
+  },
+  {
+   "file": "results.jsonl",
+   "line": 170,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 171,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 40
+  },
+  {
+   "file": "results.jsonl",
+   "line": 172,
+   "task": "col_max",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 173,
+   "task": "col_max",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results.jsonl",
+   "line": 174,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 74
+  },
+  {
+   "file": "results.jsonl",
+   "line": 175,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 69
+  },
+  {
+   "file": "results.jsonl",
+   "line": 176,
+   "task": "row_argmax",
+   "docs": false,
+   "ops": 441
+  },
+  {
+   "file": "results.jsonl",
+   "line": 177,
+   "task": "causal_softmax",
+   "docs": false,
+   "ops": 3339
+  },
+  {
+   "file": "results.jsonl",
+   "line": 178,
+   "task": "cumsum",
+   "docs": false,
+   "ops": 182
+  },
+  {
+   "file": "results.jsonl",
+   "line": 179,
+   "task": "col_max",
+   "docs": false,
+   "ops": 29
+  },
+  {
+   "file": "results.jsonl",
+   "line": 180,
+   "task": "col_l2_norm",
+   "docs": false,
+   "ops": 42
+  },
+  {
+   "file": "results.jsonl",
+   "line": 181,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 23
+  },
+  {
+   "file": "results.jsonl",
+   "line": 183,
+   "task": "cumsum",
+   "docs": false,
+   "ops": 150
+  },
+  {
+   "file": "results.jsonl",
+   "line": 184,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 185,
+   "task": "col_max",
+   "docs": false,
+   "ops": 36
+  },
+  {
+   "file": "results.jsonl",
+   "line": 186,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 37
+  },
+  {
+   "file": "results.jsonl",
+   "line": 187,
+   "task": "col_l2_norm",
+   "docs": false,
+   "ops": 48
+  },
+  {
+   "file": "results.jsonl",
+   "line": 188,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 40
+  },
+  {
+   "file": "results.jsonl",
+   "line": 189,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 23
+  },
+  {
+   "file": "results.jsonl",
+   "line": 190,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 191,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 31
+  },
+  {
+   "file": "results.jsonl",
+   "line": 192,
+   "task": "causal_softmax",
+   "docs": false,
+   "ops": 3339
+  },
+  {
+   "file": "results.jsonl",
+   "line": 193,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 36
+  },
+  {
+   "file": "results.jsonl",
+   "line": 194,
+   "task": "row_argmax",
+   "docs": false,
+   "ops": 635
+  },
+  {
+   "file": "results.jsonl",
+   "line": 195,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 40
+  },
+  {
+   "file": "results.jsonl",
+   "line": 196,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results.jsonl",
+   "line": 197,
+   "task": "cumsum",
+   "docs": false,
+   "ops": 156
+  },
+  {
+   "file": "results.jsonl",
+   "line": 198,
+   "task": "col_max",
+   "docs": false,
+   "ops": 26
+  },
+  {
+   "file": "results.jsonl",
+   "line": 199,
+   "task": "causal_softmax",
+   "docs": false,
+   "ops": 3339
+  },
+  {
+   "file": "results.jsonl",
+   "line": 200,
+   "task": "col_l2_norm",
+   "docs": false,
+   "ops": 42
+  },
+  {
+   "file": "results.jsonl",
+   "line": 201,
+   "task": "row_argmax",
+   "docs": false,
+   "ops": 49
+  },
+  {
+   "file": "results.jsonl",
+   "line": 202,
+   "task": "cumsum",
+   "docs": false,
+   "ops": 150
+  },
+  {
+   "file": "results.jsonl",
+   "line": 203,
+   "task": "col_max",
+   "docs": false,
+   "ops": 30
+  },
+  {
+   "file": "results.jsonl",
+   "line": 204,
+   "task": "col_l2_norm",
+   "docs": false,
+   "ops": 48
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 1,
+   "task": "add",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 2,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 50
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 3,
+   "task": "add",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 4,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 5,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 6,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 35
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 7,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 8,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 24
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 9,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 10,
+   "task": "softmax",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 11,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 12,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 13,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 14,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 36
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 15,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 16,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 43
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 17,
+   "task": "matmul",
+   "docs": false,
+   "ops": 26
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 18,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 60
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 19,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 80
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 20,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 23
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 21,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 22,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 5902
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 23,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 76
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 24,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 36
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 25,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 26,
+   "task": "col_max",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 27,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 75
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 28,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 36
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 29,
+   "task": "add",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 30,
+   "task": "scaled_relu",
+   "docs": true,
+   "ops": 56
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 31,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 32,
+   "task": "row_sum",
+   "docs": true,
+   "ops": 28
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 33,
+   "task": "col_sum",
+   "docs": true,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 34,
+   "task": "rms_norm",
+   "docs": true,
+   "ops": 44
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 35,
+   "task": "softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 36,
+   "task": "matmul",
+   "docs": true,
+   "ops": 30
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 37,
+   "task": "causal_softmax",
+   "docs": false,
+   "ops": 3339
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 38,
+   "task": "matmul_tn",
+   "docs": true,
+   "ops": 26
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 39,
+   "task": "linear_relu",
+   "docs": true,
+   "ops": 37
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 40,
+   "task": "row_argmax",
+   "docs": false,
+   "ops": 441
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 41,
+   "task": "swiglu",
+   "docs": true,
+   "ops": 47
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 42,
+   "task": "cumsum",
+   "docs": false,
+   "ops": 150
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 43,
+   "task": "layernorm",
+   "docs": true,
+   "ops": 60
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 44,
+   "task": "softmax_wide",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 45,
+   "task": "col_max",
+   "docs": false,
+   "ops": 39
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 46,
+   "task": "col_l2_norm",
+   "docs": false,
+   "ops": 45
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 47,
+   "task": "causal_softmax",
+   "docs": true,
+   "ops": 48
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 48,
+   "task": "add",
+   "docs": false,
+   "ops": 28
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 49,
+   "task": "row_argmax",
+   "docs": true,
+   "ops": 38
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 50,
+   "task": "scaled_relu",
+   "docs": false,
+   "ops": 41
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 51,
+   "task": "cumsum",
+   "docs": true,
+   "ops": 36
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 52,
+   "task": "row_sum",
+   "docs": false,
+   "ops": 36
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 53,
+   "task": "col_max",
+   "docs": true,
+   "ops": 37
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 54,
+   "task": "col_l2_norm",
+   "docs": true,
+   "ops": 71
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 55,
+   "task": "col_sum",
+   "docs": false,
+   "ops": 29
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 56,
+   "task": "rms_norm",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 57,
+   "task": "softmax",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 58,
+   "task": "matmul",
+   "docs": false,
+   "ops": 24
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 59,
+   "task": "matmul_tn",
+   "docs": false,
+   "ops": 24
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 60,
+   "task": "linear_relu",
+   "docs": false,
+   "ops": 39
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 61,
+   "task": "swiglu",
+   "docs": false,
+   "ops": 36
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 62,
+   "task": "layernorm",
+   "docs": false,
+   "ops": 40
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 63,
+   "task": "softmax_wide",
+   "docs": false,
+   "ops": 34
+  },
+  {
+   "file": "results-v2.jsonl",
+   "line": 65,
+   "task": "row_argmax",
+   "docs": false,
+   "ops": 2022
+  }
+ ]
+}

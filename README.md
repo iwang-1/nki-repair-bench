@@ -13,15 +13,26 @@ one recorded study of `claude-sonnet-5-5`. Correctness in the simulator only, no
 
 ## Results at a glance
 
-`claude-sonnet-5-5`, 17 tasks, 3 trials, up to 4 rounds, 102 runs per column. "Docs" is AWS's
-`neuron-nki-writing` skill file from
+`claude-sonnet-5-5`, 17 tasks, up to 4 rounds. "Docs" is AWS's `neuron-nki-writing` skill file from
 [neuron-agentic-development](https://github.com/aws-neuron/neuron-agentic-development).
+
+**Original study, older checker** (3 trials, 102 runs per column). Graded without the later probes.
 
 | | with docs | no docs |
 |---|---:|---:|
 | Passed on the first try | **100** | **18** |
 | Passed within 4 rounds | **102** | **101** |
 | Still passing the stronger checker added later | **94** | **99** |
+
+**Rerun with the stronger checker (strict-v2) inside the repair loop** (2 trials, full-history memory, 109 model
+calls, capped at 150). The cap cut the no-docs side to 31 of 34 runs.
+
+| | with docs | no docs |
+|---|---:|---:|
+| Runs | 34 | 31 |
+| Passed on the first try | **31** | **3** |
+| Passed within 4 rounds | **34** | **30** |
+| Mean NKI calls vs reference, `causal_softmax` (median) | 74 vs 38 | 3,339 vs 38 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/passed-by-round-dark.svg">
@@ -32,6 +43,12 @@ one recorded study of `claude-sonnet-5-5`. Correctness in the simulator only, no
   got 101 of 102 runs to a pass.
 - **A pass is not proof.** 10 of 203 accepted kernels failed probes written after the study, 8 of them from the
   docs runs. ([why](#why-docs-kernels-failed-more-often))
+- **The gap holds under the stronger checker.** All 3 first-try misses with docs were the new probes catching
+  `causal_softmax` (2) and `col_max` (1) kernels with a finite floor; each was repaired in round 2. Without
+  docs, 4 of 10 harder tasks never passed first try, and one `causal_softmax` run never passed.
+- **"Passes" can hide heavy kernels.** Counting NKI calls per accepted kernel, 7 of 7 no-docs `causal_softmax`
+  kernels and 7 of 7 `cumsum` kernels make more than 5 times the reference's calls, against 2 of 8 and 0 of 8
+  with docs. ([table](#how-much-work-a-passing-kernel-does))
 - **Memory made no difference.** Full history and latest-attempt-only gave the same first-try counts
   (50 and 50 with docs, 9 and 9 without).
 - **Planted bugs:** of 176 that changed the output, the study's checker passed 0; a one-shape check passed 22.
