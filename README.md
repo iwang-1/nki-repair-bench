@@ -171,7 +171,7 @@ flowchart LR
 - **Sandbox:** no network, read-only filesystem, no capabilities.
 - **Memory:** `--memory history` shows every earlier attempt and error, `fresh` only the latest.
 - **Grading:** shown, hidden and edge shapes (1, 127, 129 rows) with normal, large, tiny and zero inputs.
-  Output starts as NaN, so an unwritten element fails.
+  Output starts as NaN, so an unwritten element fails. A reply that mentions NumPy is rejected without running.
 - **Trust:** the container protects the host, not the verdict. A nonce sent on stdin stops printed or
   command-line forgeries, but the kernel shares the grader's interpreter and can still forge a pass by reading
   its stack. A test records this, and `scan.py` checks recorded kernels for it.
@@ -198,6 +198,23 @@ CALLS=80 ./experiment.sh --tasks matmul_tn layernorm   # omit --tasks for all 17
 
 New runs go to `results-v2.jsonl` and resume from it; existing trials count toward the cap. `results.jsonl`
 stays frozen as the input to the analyses above.
+
+`experiment.sh` passes its options to `agent.py`: `--tasks`, `--model` (default `claude-sonnet-5-5`), `--rounds`
+(default 4), `--trials` (default 3) and `--out`. `agent.py` on its own also takes `--memory`, `--skill FILE`
+(docs added to the system prompt) and `--max-calls`. Set `CLAUDE_BIN` to use a `claude` binary that is not on
+`PATH`.
+
+To summarise a results file, or redo the evidence studies (no model calls):
+
+```sh
+python3 report.py results-v2.jsonl     # pass rates per setting
+python3 analysis.py results-v2.jsonl   # per task, and what failed
+python3 scan.py results-v2.jsonl       # kernel scan
+python3 mutants_report.py              # planted bugs table from mutants.jsonl
+python3 counterfactual.py --verify     # check the committed edit results, no Docker
+python3 counterfactual.py              # rerun the edits in Docker
+python3 perf.py                        # recount NKI calls in Docker
+```
 
 ## Tasks
 
